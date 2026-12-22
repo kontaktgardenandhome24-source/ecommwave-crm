@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcommWave CRM – informacje o aplikacji</title>
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:40px 20px}
+h1{line-height:1.2;margin-bottom:.2em}h2{margin-top:2em;font-size:1.25em}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid #8886}
+code{font-size:.88em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>EcommWave CRM</h1>
+<p>Wewnętrzna aplikacja sprzedawcy <a href="https://allegro.pl/uzytkownik/GardenAndHome24">GardenAndHome24</a> korzystająca z Allegro REST API.</p>
+
+<h2>1. Opis i cel aplikacji</h2>
+<p>Aplikacja importuje ofertę hurtowni (nazwy, kody EAN, ceny, stany, zdjęcia), oblicza ceny sprzedaży i przygotowuje produkty do sprzedaży na Allegro. Służy wyłącznie do obsługi własnego konta sprzedawcy. Nie jest udostępniana innym osobom ani firmom.</p>
+
+<h2>2. Zakres funkcjonalny</h2>
+<ul>
+<li><strong>Obecny etap (wdrażany):</strong> wyszukiwanie produktów w katalogu Allegro po kodzie EAN i odczyt ich kategorii.</li>
+<li><strong>Planowane:</strong> wystawianie ofert oraz aktualizacja cen i stanów magazynowych.</li>
+</ul>
+
+<h2>3. Sposób połączenia z Allegro</h2>
+<p>Aplikacja używa OAuth 2.0 Device Flow. Właściciel konta otwiera stronę Allegro, loguje się i zatwierdza dostęp. Aplikacja nie otrzymuje hasła do konta.</p>
+
+<h2>4. Wykorzystanie Allegro API i uprawnienia</h2>
+<div class="t"><table>
+<tr><th>Zakres (scope)</th><th>Funkcja</th><th>Wykorzystanie</th></tr>
+<tr><td><code>allegro:api:sale:offers:read</code></td><td>Dopasowanie produktów</td><td>Odczyt katalogu produktów i kategorii po kodzie EAN</td></tr>
+<tr><td><code>allegro:api:sale:offers:write</code></td><td>Obsługa ofert (planowana)</td><td>Tworzenie ofert, aktualizacja cen i liczby sztuk</td></tr>
+</table></div>
+
+<h2>5. Dostęp i bezpieczeństwo danych</h2>
+<p>Aplikacja działa lokalnie na komputerze właściciela, a jej panel nie jest dostępny z internetu. Dane dostępowe i tokeny są przechowywane tylko na tym komputerze, a połączenia z Allegro są szyfrowane (HTTPS).</p>
+
+<h2>6. Kontakt</h2>
+<p>Właściciel aplikacji: GardenAndHome24<br>E-mail: <strong><a href="mailto:kontakt.gardenandhome24@gmail.com">kontakt.gardenandhome24@gmail.com</a></strong></p>
+</body>
+</html>
